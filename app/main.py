@@ -62,6 +62,8 @@ def create_job(job: Job):
 # PUT - update an existing job
 @app.put("/jobs/{job_id}")
 def update_job(job_id: int, updated_job: Job):
+    if updated_job.id != job_id:
+        raise HTTPException(status_code=400, detail="ID in body must match ID in URL")
     for index, job in enumerate(jobs):
         if job["id"] == job_id:
             jobs[index] = updated_job.model_dump()
